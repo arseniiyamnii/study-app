@@ -1,0 +1,40 @@
+# Учёба — Android-обёртка
+
+APK на [Capacitor 7](https://capacitorjs.com/), который открывает учебный сайт
+<https://arseniiyamnii.github.io/greek-trainer/> (тренажёр греческого + Anki-блоки).
+Вся логика живёт на сайте: обновления выходят через GitHub Pages, APK пересобирается
+только при изменениях нативной части.
+
+Скачать: раздел [Releases](../../releases).
+
+## Что делает нативная часть
+
+- **Озвучка.** В Android WebView нет Web Speech API. `android/app/src/main/assets/tts-shim.js`
+  внедряется до загрузки страницы и подменяет `speechSynthesis` / `SpeechSynthesisUtterance`
+  поверх нативного TTS (`@capacitor-community/text-to-speech`). Сайт ничего не меняет.
+- **HTTP без CORS.** Плагин `NativeHttp` (`Capacitor.Plugins.NativeHttp.request`) —
+  для синхронизации с AnkiWeb, который не отдаёт CORS-заголовки.
+- **Кнопка «Назад».** Спрашивает страницу (`window.onNativeBack`, иначе `history.back()`
+  если открыт не главный экран), иначе закрывает приложение.
+- **Потянуть вниз, чтобы обновить.** Перед перезагрузкой вызывает
+  `window.__beforeNativeReload()`, чтобы страница успела сохранить данные.
+
+## Сборка
+
+```sh
+npm install
+npx cap sync android
+cd android
+JAVA_HOME=~/opt/jdk-21 ANDROID_HOME=~/Android/Sdk ./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Адрес сайта — `server.url` в `capacitor.config.json`.
+
+## Отладка на телефоне
+
+```sh
+adb forward tcp:9333 localabstract:webview_devtools_remote_$(adb shell pidof io.github.arseniiyamnii.study)
+node --experimental-websocket tools/cdp.mjs "return location.href"
+node --experimental-websocket tools/tap.mjs "#selector"
+```

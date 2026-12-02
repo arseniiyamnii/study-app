@@ -1,0 +1,14 @@
+const port = process.env.CDP_PORT || 9333;
+const list = await (await fetch(`http://localhost:${port}/json`)).json();
+const page = list.find((t) => t.type === 'page');
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener('open', r));
+let id = 0;
+const pending = new Map();
+ws.addEventListener('message', (m) => { const d = JSON.parse(m.data); if (pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } });
+const send = (method, params) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const expr = process.argv[2];
+const res = await send('Runtime.evaluate', { expression: `(async () => { ${expr} })()`, awaitPromise: true, returnByValue: true, timeout: 60000 });
+if (res.result?.exceptionDetails) console.log('EXC', JSON.stringify(res.result.exceptionDetails).slice(0, 800));
+else console.log(JSON.stringify(res.result?.result?.value, null, 1));
+ws.close();

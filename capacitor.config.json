@@ -1,0 +1,16 @@
+{
+  "appId": "io.github.arseniiyamnii.study",
+  "appName": "Учёба",
+  "webDir": "www",
+  "server": {
+    "url": "https://arseniiyamnii.github.io/greek-trainer/",
+    "allowNavigation": [
+      "arseniiyamnii.github.io"
+    ],
+    "androidScheme": "https"
+  },
+  "android": {
+    "webContentsDebuggingEnabled": true,
+    "adjustMarginsForEdgeToEdge": "disable"
+  }
+}
