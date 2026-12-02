@@ -14,6 +14,11 @@ APK на [Capacitor 7](https://capacitorjs.com/), который открыва�
   поверх нативного TTS (`@capacitor-community/text-to-speech`). Сайт ничего не меняет.
 - **HTTP без CORS.** Плагин `NativeHttp` (`Capacitor.Plugins.NativeHttp.request`) —
   для синхронизации с AnkiWeb, который не отдаёт CORS-заголовки.
+- **AnkiDroid и файлы.** Плагин `Content` (`Capacitor.Plugins.Content`): `query`/`update`/`insert`
+  к ContentProvider (API AnkiDroid `content://com.ichi2.anki.flashcards/...`, разрешение
+  `com.ichi2.anki.permission.READ_WRITE_DATABASE` через `requestAnkiPermission`), `appInfo`,
+  `launch` (открыть приложение или отправить intent, например `com.ichi2.anki.DO_SYNC`),
+  `saveFile` (диалог «Сохранить как») и `shareFile` (меню «Отправить»). Данные файлов — base64.
 - **Кнопка «Назад».** Спрашивает страницу (`window.onNativeBack`, иначе `history.back()`
   если открыт не главный экран), иначе закрывает приложение.
 - **Потянуть вниз, чтобы обновить.** Перед перезагрузкой вызывает
