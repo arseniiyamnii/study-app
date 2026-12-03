@@ -232,6 +232,30 @@ public class ContentPlugin extends Plugin {
         }
     }
 
+    @PluginMethod
+    public void setGestureExclusion(PluginCall call) {
+        JSArray arr = call.getArray("rects", new JSArray());
+        getActivity().runOnUiThread(() -> {
+            try {
+                android.webkit.WebView wv = getBridge().getWebView();
+                float d = getContext().getResources().getDisplayMetrics().density;
+                java.util.List<android.graphics.Rect> rects = new java.util.ArrayList<>();
+                for (int i = 0; i < arr.length(); i++) {
+                    org.json.JSONObject o = arr.getJSONObject(i);
+                    int x = Math.round((float) o.optDouble("x", 0) * d);
+                    int y = Math.round((float) o.optDouble("y", 0) * d);
+                    int w = Math.round((float) o.optDouble("w", 0) * d);
+                    int h = Math.round((float) o.optDouble("h", 0) * d);
+                    rects.add(new android.graphics.Rect(x, y, x + w, y + h));
+                }
+                androidx.core.view.ViewCompat.setSystemGestureExclusionRects(wv, rects);
+                call.resolve();
+            } catch (Exception e) {
+                call.reject(e.getClass().getSimpleName() + ": " + e.getMessage());
+            }
+        });
+    }
+
     private ContentResolver resolver() {
         return getContext().getContentResolver();
     }
