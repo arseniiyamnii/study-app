@@ -52,7 +52,7 @@ public class MainActivity extends BridgeActivity {
         int index = parent.indexOfChild(wv);
         ViewGroup.LayoutParams lp = wv.getLayoutParams();
         parent.removeView(wv);
-        refresher = new SwipeRefreshLayout(this);
+        refresher = new AxisRefreshLayout(this);
         refresher.addView(wv, new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         parent.addView(refresher, index, lp);
         ViewCompat.setOnApplyWindowInsetsListener(refresher, (v, insets) -> {
