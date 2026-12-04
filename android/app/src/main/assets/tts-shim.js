@@ -3,7 +3,7 @@
   const plugin = () => {
     const C = window.Capacitor;
     if (!C) return null;
-    return (C.Plugins && C.Plugins.TextToSpeech) || (C.registerPlugin ? C.registerPlugin('TextToSpeech') : null);
+    return (C.Plugins && (C.Plugins.Speech || C.Plugins.TextToSpeech)) || (C.registerPlugin ? C.registerPlugin('Speech') : null);
   };
   class Target {
     constructor() { this._l = {}; }

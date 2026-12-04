@@ -11,7 +11,14 @@ APK на [Capacitor 7](https://capacitorjs.com/), который открыва�
 
 - **Озвучка.** В Android WebView нет Web Speech API. `android/app/src/main/assets/tts-shim.js`
   внедряется до загрузки страницы и подменяет `speechSynthesis` / `SpeechSynthesisUtterance`
-  поверх нативного TTS (`@capacitor-community/text-to-speech`). Сайт ничего не меняет.
+  поверх плагина `Speech` (свой, с той же схемой вызовов, что `@capacitor-community/text-to-speech`,
+  который остаётся запасным). Сайт ничего не меняет.
+- **Громкость и речь.** Плагин `Speech` (`Capacitor.Plugins.Speech`): `speak`/`stop`/`getSupportedVoices`;
+  `setAudio({boost, duck})` — усиление голоса выше максимума (LoudnessEnhancer на аудиосессии TTS,
+  boost 1–4) и приглушение музыки других приложений на время занятия (аудиофокус с ducking);
+  `recognize({lang})` → `{matches}` — распознавание речи (SpeechRecognizer, разрешение RECORD_AUDIO),
+  события `listen` (`ready`/`speech`/`end`), `stopRecognize`, `recognizeAvailable`.
+- **Напоминания.** `@capacitor/local-notifications`; расписание и тексты задаёт сайт.
 - **HTTP без CORS.** Плагин `NativeHttp` (`Capacitor.Plugins.NativeHttp.request`) —
   для синхронизации с AnkiWeb, который не отдаёт CORS-заголовки.
 - **AnkiDroid и файлы.** Плагин `Content` (`Capacitor.Plugins.Content`): `query`/`update`/`insert`
