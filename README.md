@@ -13,9 +13,8 @@ APK на [Capacitor 7](https://capacitorjs.com/), который открыва�
   внедряется до загрузки страницы и подменяет `speechSynthesis` / `SpeechSynthesisUtterance`
   поверх плагина `Speech` (свой, с той же схемой вызовов, что `@capacitor-community/text-to-speech`,
   который остаётся запасным). Сайт ничего не меняет.
-- **Громкость и речь.** Плагин `Speech` (`Capacitor.Plugins.Speech`): `speak`/`stop`/`getSupportedVoices`;
-  `setAudio({boost, duck})` — усиление голоса выше максимума (LoudnessEnhancer на аудиосессии TTS,
-  boost 1–4) и приглушение музыки других приложений на время занятия (аудиофокус с ducking);
+- **Речь.** Плагин `Speech` (`Capacitor.Plugins.Speech`): `speak`/`stop`/`getSupportedVoices`;
+  громкостью и аудиофокусом приложение не управляет;
   `recognize({lang})` → `{matches}` — распознавание речи (SpeechRecognizer, разрешение RECORD_AUDIO),
   события `listen` (`ready`/`speech`/`end`), `stopRecognize`, `recognizeAvailable`.
 - **Напоминания.** `@capacitor/local-notifications`; расписание и тексты задаёт сайт.

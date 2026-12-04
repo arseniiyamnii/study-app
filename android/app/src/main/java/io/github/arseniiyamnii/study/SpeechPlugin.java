@@ -1,13 +1,7 @@
 package io.github.arseniiyamnii.study;
 
 import android.Manifest;
-import android.content.Context;
 import android.content.Intent;
-import android.media.AudioAttributes;
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.media.audiofx.LoudnessEnhancer;
-import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
@@ -35,10 +29,6 @@ public class SpeechPlugin extends Plugin {
     private TextToSpeech tts;
     private boolean ready = false;
     private final Map<String, PluginCall> pending = new HashMap<>();
-    private int session = 0;
-    private LoudnessEnhancer enhancer;
-    private float boost = 1f;
-    private AudioFocusRequest focus;
     private SpeechRecognizer recognizer;
     private PluginCall listenCall;
 
@@ -61,22 +51,6 @@ public class SpeechPlugin extends Plugin {
                 if (c != null) c.reject("Failed to read text.");
             }
         });
-        AudioManager am = audio();
-        session = am.generateAudioSessionId();
-        applyBoost();
-    }
-
-    private AudioManager audio() {
-        return (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
-    }
-
-    private void applyBoost() {
-        try {
-            if (enhancer == null) enhancer = new LoudnessEnhancer(session);
-            int mb = boost > 1f ? Math.round((float) (2000 * Math.log10(boost))) : 0;
-            enhancer.setTargetGain(mb);
-            enhancer.setEnabled(mb > 0);
-        } catch (Exception ignored) {}
     }
 
     private ArrayList<Voice> voices() {
@@ -127,7 +101,6 @@ public class SpeechPlugin extends Plugin {
         }
         Bundle p = new Bundle();
         p.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, call.getFloat("volume", 1f));
-        p.putInt(TextToSpeech.Engine.KEY_PARAM_SESSION_ID, session);
         tts.speak(call.getString("text", ""), TextToSpeech.QUEUE_FLUSH, p, id);
     }
 
@@ -137,33 +110,6 @@ public class SpeechPlugin extends Plugin {
         for (PluginCall c : pending.values()) c.resolve();
         pending.clear();
         call.resolve();
-    }
-
-    @PluginMethod
-    public void setAudio(PluginCall call) {
-        Double b = call.getDouble("boost");
-        if (b != null) {
-            boost = (float) Math.max(1, Math.min(4, b));
-            applyBoost();
-        }
-        Boolean duck = call.getBoolean("duck");
-        if (duck != null) {
-            AudioManager am = audio();
-            if (duck && focus == null) {
-                focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-                    .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-                    .setOnAudioFocusChangeListener(ch -> {})
-                    .build();
-                am.requestAudioFocus(focus);
-            } else if (!duck && focus != null) {
-                am.abandonAudioFocusRequest(focus);
-                focus = null;
-            }
-        }
-        JSObject r = new JSObject();
-        r.put("boost", boost);
-        r.put("duck", focus != null);
-        call.resolve(r);
     }
 
     @PluginMethod
@@ -284,8 +230,6 @@ public class SpeechPlugin extends Plugin {
     @Override
     protected void handleOnDestroy() {
         if (recognizer != null) recognizer.destroy();
-        if (focus != null) audio().abandonAudioFocusRequest(focus);
-        if (enhancer != null) enhancer.release();
         if (tts != null) tts.shutdown();
     }
 }
