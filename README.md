@@ -18,6 +18,9 @@ APK на [Capacitor 7](https://capacitorjs.com/), который открыва�
   `recognize({lang})` → `{matches}` — распознавание речи (SpeechRecognizer, разрешение RECORD_AUDIO),
   события `listen` (`ready`/`speech`/`end`), `stopRecognize`, `recognizeAvailable`.
 - **Напоминания.** `@capacitor/local-notifications`; расписание и тексты задаёт сайт.
+- **Виджет.** `StudyWidget` + плагин `Widget` (`update({data})`): сайт присылает норму дня и блоки Anki,
+  виджет рисует значок с числом «сколько осталось» и цветом от зелёного к красному (дедлайн 23:50),
+  счётчики AnkiDroid читает сам раз в полчаса. 1×1 — значок, шире — разбивка по блокам.
 - **HTTP без CORS.** Плагин `NativeHttp` (`Capacitor.Plugins.NativeHttp.request`) —
   для синхронизации с AnkiWeb, который не отдаёт CORS-заголовки.
 - **AnkiDroid и файлы.** Плагин `Content` (`Capacitor.Plugins.Content`): `query`/`update`/`insert`
