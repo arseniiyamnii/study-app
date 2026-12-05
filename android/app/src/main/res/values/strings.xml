@@ -4,4 +4,5 @@
     <string name="title_activity_main">Учёба</string>
     <string name="package_name">io.github.arseniiyamnii.study</string>
     <string name="custom_url_scheme">io.github.arseniiyamnii.study</string>
+    <string name="widget_desc">Сколько осталось на сегодня: цвет от зелёного к красному к 23:50</string>
 </resources>
