@@ -188,8 +188,26 @@ public class StudyWidget extends AppWidgetProvider {
                 if (!on.equals(name) && name.startsWith(on + "::")) nested = true;
             }
             if (nested) continue;
-            int[] c = all.get(k);
+            int[] c = agg(all, name);
             for (int i = 0; i < 3; i++) t[i] += c[i];
+        }
+        return t;
+    }
+
+    static int[] agg(Map<String, int[]> all, String name) {
+        int[] own = null;
+        for (Map.Entry<String, int[]> e : all.entrySet()) {
+            if (e.getKey().substring(e.getKey().indexOf('\u0000') + 1).equals(name)) { own = e.getValue(); break; }
+        }
+        if (own != null && own[0] + own[1] + own[2] > 0) return own;
+        int depth = name.split("::", -1).length;
+        int[] t = new int[3];
+        for (String k : all.keySet()) {
+            String n = k.substring(k.indexOf('\u0000') + 1);
+            if (n.startsWith(name + "::") && n.split("::", -1).length == depth + 1) {
+                int[] c = agg(all, n);
+                for (int i = 0; i < 3; i++) t[i] += c[i];
+            }
         }
         return t;
     }
