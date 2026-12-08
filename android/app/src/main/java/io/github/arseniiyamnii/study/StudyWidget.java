@@ -94,10 +94,13 @@ public class StudyWidget extends AppWidgetProvider {
         if (pwa != null) {
             int done = sameDay ? pwa.optInt("done") : 0;
             int goal = Math.max(1, sameDay ? pwa.optInt("goal", 10) : pwa.optInt("goalNext", pwa.optInt("goal", 10)));
+            int base = Math.max(1, sameDay ? pwa.optInt("base", goal) : goal);
+            String tier = sameDay ? pwa.optString("tier", "fire") : "fire";
+            String icon = "blue".equals(tier) ? "💙" : "black".equals(tier) ? "🖤" : "🔥";
             int left = Math.max(0, goal - done);
             s.total += left;
-            fracs.add(left / (double) goal);
-            s.lines.add(new Line(left == 0 ? "🇬🇷 Греческий ✓ " + done + "/" + goal : "🇬🇷 Греческий " + done + "/" + goal, left));
+            fracs.add(Math.max(0, base - done) / (double) base);
+            s.lines.add(new Line("🇬🇷 Греческий " + (left == 0 ? "✓ " : "") + icon + " " + done + "/" + goal, left));
         }
 
         JSONArray anki = d.optJSONArray("anki");
@@ -153,10 +156,8 @@ public class StudyWidget extends AppWidgetProvider {
         try (Cursor c = ctx.getContentResolver().query(DECKS, null, null, null, null)) {
             if (c == null) return null;
             Map<String, int[]> m = new HashMap<>();
-            int iId = c.getColumnIndex("deck_id"), iName = c.getColumnIndex("deck_name"), iCnt = c.getColumnIndex("deck_count"), iDyn = c.getColumnIndex("deck_dyn");
+            int iId = c.getColumnIndex("deck_id"), iName = c.getColumnIndex("deck_name"), iCnt = c.getColumnIndex("deck_count");
             while (c.moveToNext()) {
-                String dyn = iDyn >= 0 ? c.getString(iDyn) : "0";
-                if ("1".equals(dyn) || "true".equals(dyn)) continue;
                 JSONArray cnt = new JSONArray(c.getString(iCnt));
                 String name = c.getString(iName);
                 m.put(c.getString(iId) + "\u0000" + name, new int[] { cnt.optInt(2), cnt.optInt(0), cnt.optInt(1) });

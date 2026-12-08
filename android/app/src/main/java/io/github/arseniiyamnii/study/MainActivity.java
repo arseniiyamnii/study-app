@@ -31,7 +31,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ContentPlugin.class);
         registerPlugin(SpeechPlugin.class);
         registerPlugin(WidgetPlugin.class);
+        registerPlugin(ShellPlugin.class);
         super.onCreate(savedInstanceState);
+        ShellPlugin.applyOrientation(this);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
