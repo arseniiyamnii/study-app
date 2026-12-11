@@ -1,7 +1,8 @@
 # Учёба — Android-обёртка
 
-APK на [Capacitor 7](https://capacitorjs.com/), который открывает учебный сайт
-<https://arseniiyamnii.github.io/greek-trainer/> (тренажёр греческого + Anki-блоки).
+APK на [Capacitor 7](https://capacitorjs.com/), который открывает список учебных приложений
+<https://arseniiyamnii.github.io/study-app/> (папка `docs/`). Список при запуске сразу открывает
+последнее приложение, например <https://arseniiyamnii.github.io/greek-trainer/>.
 Вся логика живёт на сайте: обновления выходят через GitHub Pages, APK пересобирается
 только при изменениях нативной части.
 

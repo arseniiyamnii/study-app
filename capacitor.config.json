@@ -3,7 +3,7 @@
   "appName": "Учёба",
   "webDir": "www",
   "server": {
-    "url": "https://arseniiyamnii.github.io/greek-trainer/",
+    "url": "https://arseniiyamnii.github.io/study-app/",
     "allowNavigation": [
       "arseniiyamnii.github.io"
     ],
