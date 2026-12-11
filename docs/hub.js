@@ -115,6 +115,14 @@ addEventListener('storage', e => { if (e.key === K.status || e.key === K.apps) {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') render(); });
 addEventListener('pageshow', () => render());
 
+window.onNativeBack = () => {
+  const last = localStorage.getItem(K.last);
+  if (!last || !apps.some(a => a.url === last)) return false;
+  if (document.referrer && document.referrer.startsWith(last) && history.length > 1) history.back();
+  else location.href = last;
+  return true;
+};
+
 if (!launch()) {
   render();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
