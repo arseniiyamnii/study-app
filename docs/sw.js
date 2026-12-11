@@ -1,4 +1,4 @@
-const CACHE = 'hub-v1';
+const CACHE = 'hub-1.0.0';
 const FILES = ['./', 'index.html', 'style.css', 'hub.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
